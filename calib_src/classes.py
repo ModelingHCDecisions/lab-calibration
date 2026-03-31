@@ -1,5 +1,5 @@
 import MultiSurvivalModelClasses as SurvivalCls
-import calib_sets as sets
+from calib_sets import PRIOR_RANGE
 from deampy.calibration import CalibrationRandomSampling, CalibrationMCMCSampling
 import numpy as np
 
@@ -18,9 +18,9 @@ class CalibratedModel:
         self.drugEffRatio = drug_effectiveness_ratio
 
         if calib_method == 'random':
-            self.calib = CalibrationRandomSampling(prior_ranges=sets.PRIOR_RANGE)
+            self.calib = CalibrationRandomSampling(prior_ranges=PRIOR_RANGE)
         elif calib_method == 'mcmc':
-            self.calib = CalibrationMCMCSampling(prior_ranges=sets.PRIOR_RANGE)
+            self.calib = CalibrationMCMCSampling(prior_ranges=PRIOR_RANGE)
         else:
             raise ValueError("Unknown calibration method: {}".format(calib_method))
 
