@@ -1,16 +1,17 @@
-import MultiSurvivalModelClasses as SurvivalCls
-from calib_sets import PRIOR_RANGE
-from deampy.calibration import CalibrationRandomSampling, CalibrationMCMCSampling
 import numpy as np
+
+import MultiSurvivalModelClasses as SurvivalCls
+from deampy.calibration import CalibrationRandomSampling, CalibrationMCMCSampling
 
 
 class CalibratedModel:
     """ to run the calibrated survival model """
 
-    def __init__(self, calib_method, samples_csv_filename=None,  drug_effectiveness_ratio=1):
+    def __init__(self, calib_method, dict_prior_ranges, samples_csv_filename=None,  drug_effectiveness_ratio=1):
         """ extracts seeds, mortality probabilities and the associated likelihood from
         the csv file where the calibration results are stored
         :param calib_method: (string) 'random' or 'mcmc'
+        :param dict_prior_ranges: (dictionary) prior ranges for each parameter
         :param samples_csv_filename: (string) name of the csv file containing parameter samples
         :param drug_effectiveness_ratio: effectiveness of the drug
         """
@@ -18,9 +19,9 @@ class CalibratedModel:
         self.drugEffRatio = drug_effectiveness_ratio
 
         if calib_method == 'random':
-            self.calib = CalibrationRandomSampling(prior_ranges=PRIOR_RANGE)
+            self.calib = CalibrationRandomSampling(dict_prior_ranges=dict_prior_ranges)
         elif calib_method == 'mcmc':
-            self.calib = CalibrationMCMCSampling(prior_ranges=PRIOR_RANGE)
+            self.calib = CalibrationMCMCSampling(dict_prior_ranges=dict_prior_ranges)
         else:
             raise ValueError("Unknown calibration method: {}".format(calib_method))
 

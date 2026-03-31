@@ -5,14 +5,14 @@ from calib_src.functions import calibrate_random_sampling, calibrate_mcmc, plot_
 if __name__ == "__main__":
 
     # calibrate the model using random sampling
-    calibrate_random_sampling(n_samples=sets.N_SAMPLES)
+    calibrate_random_sampling(n_samples=sets.N_SAMPLES, dict_prior_ranges=sets.PRIOR_RANGE)
     # plot the posterior distributions
-    plot_posterior(method='random', n_resamples=sets.N_SAMPLES)
+    plot_posterior(method='random', n_resamples=sets.N_SAMPLES, dict_prior_ranges=sets.PRIOR_RANGE)
 
     # calibrate the model using MCMC sampling
-    calibrate_mcmc(n_samples=sets.N_SAMPLES, std_factor=sets.STD_Factor)
-    plot_posterior(method='mcmc', n_resamples=sets.N_SAMPLES)
-    plot_mcmc_trace()
+    calibrate_mcmc(n_samples=sets.N_SAMPLES, std_factor=sets.STD_Factor, dict_prior_ranges=sets.PRIOR_RANGE)
+    plot_posterior(method='mcmc', n_resamples=sets.N_SAMPLES, dict_prior_ranges=sets.PRIOR_RANGE, weighted=True)
+    plot_mcmc_trace(dict_prior_ranges=sets.PRIOR_RANGE)
 
 
 # # effective sample size

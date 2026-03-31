@@ -7,7 +7,7 @@ from calib_src.classes import CalibratedModel
 def run_calibrated_model(method):
 
     # initialize a calibrated model
-    calibrated_model = CalibratedModel(calib_method=method)
+    calibrated_model = CalibratedModel(calib_method=method, dict_prior_ranges=sets.PRIOR_RANGE)
     # simulate the calibrated model
     calibrated_model.simulate(num_of_simulated_cohorts=sets.NUM_SIM_COHORTS,
                               cohort_size=sets.SIM_POP_SIZE,
