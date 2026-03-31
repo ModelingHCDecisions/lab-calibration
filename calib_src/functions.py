@@ -39,21 +39,23 @@ def calibrate_mcmc(n_samples, std_factor, dict_prior_ranges):
     calib.save_samples(file_name="output/samples_mcmc.csv")
 
 
-def plot_posterior(method, n_resamples, dict_prior_ranges, weighted=True):
+def plot_posterior(method, n_resamples, dict_prior_ranges, weighted=True, fig_size=(5,5)):
     """ plot the posterior distribution of the mortality probability """
 
     if method == 'random':
         calib = CalibrationRandomSampling(dict_prior_ranges=dict_prior_ranges)
-        calib.read_samples(file_name="output/samples_random.csv")
+        calib.read_samples(
+            file_name="output/samples_random.csv")
         calib.plot_posterior(
-            n_resample=n_resamples, weighted=weighted, figsize=(5, 5),
+            n_resample=n_resamples, weighted=weighted, figsize=fig_size,
             file_name='figs/calibration/{}_postr.png'.format(method))
 
     elif method == 'mcmc':
         calib = CalibrationMCMCSampling(dict_prior_ranges=dict_prior_ranges)
-        calib.read_samples(file_name="output/samples_mcmc.csv")
+        calib.read_samples(
+            file_name="output/samples_mcmc.csv")
         calib.plot_posterior(
-            n_warmup = int(0.1*n_resamples), figsize=(5, 5), parameter_names=['Mortality Probability'],
+            n_warmup = int(0.1*n_resamples), figsize=fig_size, parameter_names=['Mortality Probability'],
             file_name='figs/calibration/{}_postr.png'.format(method))
 
     else:

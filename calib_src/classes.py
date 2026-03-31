@@ -29,6 +29,7 @@ class CalibratedModel:
         self.calib.read_samples(file_name=file_name)
 
         self.multiCohorts = None  # multi-cohort
+        self.sampledMortalityProbs=None
 
     def simulate(self, num_of_simulated_cohorts, cohort_size, time_steps):
         """ simulate the specified number of cohorts based on their associated likelihood weight
@@ -39,26 +40,30 @@ class CalibratedModel:
 
         if isinstance(self.calib, CalibrationRandomSampling):
             # resample the seeds and mortality probabilities
-            self.calib.resample(n_resample=num_of_simulated_cohorts)
+            self.calib.resample(n_resample=num_of_simulated_cohorts, weighted=True)
 
             seeds = self.calib.resampledSeeds
+
+            self.sampledMortalityProbs = np.array(self.calib.resamples['Mortality Probability']) * self.drugEffRatio
 
             # simulate the desired number of cohorts
             self.multiCohorts = SurvivalCls.MultiCohort(
                 ids=range(num_of_simulated_cohorts),
                 pop_sizes=[cohort_size] * num_of_simulated_cohorts,
-                mortality_probs= np.array(self.calib.resamples['Mortality Probability']) * self.drugEffRatio)
+                mortality_probs=self.sampledMortalityProbs)
 
         elif isinstance(self.calib, CalibrationMCMCSampling):
 
             seeds = self.calib.seeds[-num_of_simulated_cohorts:]
 
+            self.sampledMortalityProbs = (
+                    np.array(self.calib.samples['Mortality Probability'][-num_of_simulated_cohorts:])* self.drugEffRatio)
+
             # simulate the desired number of cohorts
             self.multiCohorts = SurvivalCls.MultiCohort(
                 ids=range(num_of_simulated_cohorts),
                 pop_sizes=[cohort_size] * num_of_simulated_cohorts,
-                mortality_probs=np.array(self.calib.samples['Mortality Probability'][-num_of_simulated_cohorts:])
-                                * self.drugEffRatio)
+                mortality_probs=self.sampledMortalityProbs)
         else:
             raise ValueError("Unknown calibration method: {}".format(self.calib))
 
